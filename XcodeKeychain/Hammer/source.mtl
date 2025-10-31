@@ -1,0 +1,48 @@
+newmtl Color_0
+Kd 0.1254 0.1254 0.1646
+
+newmtl Color_1
+Kd 0.1294 0.1294 0.1686
+
+newmtl Color_2
+Kd 0.1332 0.1332 0.1724
+
+newmtl Color_3
+Kd 0.138 0.138 0.1772
+
+newmtl Color_4
+Kd 0.1636 0.1637 0.2036
+
+newmtl Color_5
+Kd 0.1948 0.1949 0.2356
+
+newmtl Color_6
+Kd 0.2265 0.2267 0.2673
+
+newmtl Color_7
+Kd 0.2645 0.2652 0.3058
+
+newmtl Color_8
+Kd 0.3847 0.3959 0.4314
+
+newmtl Color_9
+Kd 0.3701 0.3712 0.4094
+
+newmtl Color_10
+Kd 0.3405 0.3418 0.3803
+
+newmtl Color_11
+Kd 0.3947 0.3951 0.4343
+
+newmtl Color_12
+Kd 0.3043 0.3055 0.3448
+
+newmtl Color_13
+Kd 0.3919 0.4032 0.4389
+
+newmtl Color_14
+Kd 0.3882 0.3999 0.4353
+
+newmtl Color_15
+Kd 0.3885 0.3965 0.4426
+
