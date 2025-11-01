@@ -1,0 +1,24 @@
+{
+    "fileFormatVersion": "1",
+    "parameterSets": {
+        "New set 1": {
+            "Base_Color": "orange",
+            "Border_Color": "white",
+            "Border_Stroke_Thickness": "1",
+            "Border_Thickness": "0.80000000000000004",
+            "Design_Color": "white",
+            "Design_Size": "22",
+            "Design_Thickness": "1",
+            "Has_Border": "true",
+            "Height": "30",
+            "NFC_Tag": "true",
+            "NFC_Tag_Diameter": "25",
+            "Rounding": "5",
+            "SVG_File": "default.svg",
+            "Shape": "Square",
+            "Target_Size_Direction": "WIDTH",
+            "Thickness": "4",
+            "Width": "30"
+        }
+    }
+}
