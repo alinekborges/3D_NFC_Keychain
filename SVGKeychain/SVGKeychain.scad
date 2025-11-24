@@ -18,24 +18,37 @@ Ring_Thickness = 2;
 Ring_Radius = 1.8;
 
 /* [Border] */
+// Add a border around the keychain, great for epoxy casting
 Has_Border = true; // [true, false]
-Border_Stroke_Thickness = 1;
-Border_Thickness = 0.8;
+// Width of the border around the keychain
+Border_Stroke_Thickness = 1; // [0:0.1:4]
+// Thickness of the border above the keychain
+Border_Thickness = 0.8; // [0:0.1:4]
 
 /* [SVG Design] */
 Design_Size = 22;
-Design_Thickness = 1;
-
+// Thickness of the design above the keychain
+Design_Thickness = 1; // [0:0.2:2]
 Target_Size_Direction = "WIDTH"; // [WIDTH, HEIGHT]
+// Make the lines of the design thicker (+) or thinner (-) on the keychain
+SVG_Thickness = 0; // [-0.5:0.05:0.5]
 
+/* [NFC Sticker] */
 // Put a hole for the NFC tag inside the keychain
 NFC_Tag = true; // [true, false]
+// Diameter of the NFC tag
 NFC_Tag_Diameter = 25;
+// Thickness of the NFC tag
+NFC_Thickness = 0.6;
+// Put a indicator on the bottom of the keychain
+NFC_Indicator_Bottom = true;
+
 
 /* [Colors] */
 Base_Color = "#FFA500"; // color
 Border_Color = "#FFFFFF"; // color
 Design_Color = "#FFFFFF"; // color
+NFC_Indicator_Color = "#FFFFFF"; // color
 
 /* [Hidden] */
 $fn=100;
@@ -54,6 +67,14 @@ if (Has_Border) {
     border();
 }
 
+if (NFC_Indicator_Bottom) {
+	down(0.002)
+	xflip()
+	color(NFC_Indicator_Color)
+	linear_extrude(0.05)
+	nfc_indicator();
+}
+
 module border() {
     offset_path = offset(path, r=-Border_Stroke_Thickness/2);
     up(Thickness)
@@ -65,10 +86,14 @@ module body() {
 
     main_body();
 
-    right(Ring_Position_X)
-    back(Ring_Position_y)
-    linear_extrude(Ring_Thickness)
-    ring(r=Ring_Radius, ring_width=1.4);
+	difference() {
+		right(Ring_Position_X)
+		back(Ring_Position_y)
+		linear_extrude(Ring_Thickness)
+		ring(r=Ring_Radius, ring_width=1.4);
+		
+		main_body();
+	}
     
 }
 
@@ -79,13 +104,30 @@ module main_body() {
 
         if (NFC_Tag) {
             up(Thickness/4+0.4)
-            linear_extrude(0.6)
+            linear_extrude(NFC_Thickness)
             circle(d=NFC_Tag_Diameter+1);
         }
     }
 }
 
+module nfc_indicator() {
+	fwd(5)
+	text("NFC", 
+        size= 6, 
+        font="Arial", valign="center", halign="center");
+
+		path1 = arc(d=30/2, start=45, angle=90);
+		stroke(path1, anchor=CENTER);
+
+		path2 = arc(d=10, start=45, angle=90);
+		stroke(path2, anchor=CENTER);
+
+		path3 = arc(d=5, start=45, angle=90);
+		stroke(path3, anchor=CENTER);
+}
+
 module svg_design() {
+	offset(delta=SVG_Thickness)
     Design(SVG_File, size=Design_Size);
 }
 

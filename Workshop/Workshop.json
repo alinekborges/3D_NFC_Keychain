@@ -1,0 +1,10 @@
+{
+    "fileFormatVersion": "1",
+    "parameterSets": {
+        "New set 1": {
+            "Altura": "30",
+            "Espessura": "14",
+            "Largura": "30"
+        }
+    }
+}

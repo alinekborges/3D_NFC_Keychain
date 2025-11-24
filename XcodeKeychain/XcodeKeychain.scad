@@ -26,6 +26,12 @@ lines();
 color(COLOR_BLACK)
 hammer();
 
+color(COLOR_LIGHT_BLUE)
+down(0.002)
+xflip()
+linear_extrude(0.2)
+nfc_indicator();
+
 module body() {
     difference() {
         linear_extrude(Thickness)
@@ -42,10 +48,10 @@ module body() {
     ring(r=1.8, ring_width=1.4);
 
     path = rect([keychain_size, keychain_size], rounding=5);
-    offset_path = offset(path, r=-0.3);
+    offset_path = offset(path, r=-0.4);
     up(Thickness)
-    linear_extrude(1.4)
-    stroke(offset_path, width=0.6, closed=true);
+    linear_extrude(1.1)
+    stroke(offset_path, width=0.8, closed=true);
 }
 
 module lines() {
@@ -53,9 +59,25 @@ module lines() {
         up(Thickness)
         left(keychain_size/4 - i * keychain_size/4)
         rotate([0,0,90])
-        linear_extrude(0.2)
-        rect([keychain_size, 0.6], anchor=CENTER);
+        linear_extrude(0.3)
+        rect([keychain_size-1.6, 0.6], anchor=CENTER);
     }
+}
+
+module nfc_indicator() {
+	fwd(5)
+	text("NFC", 
+        size= 6, 
+        font="Arial", valign="center", halign="center");
+
+		path1 = arc(d=30/2, start=45, angle=90);
+		stroke(path1, anchor=CENTER);
+
+		path2 = arc(d=10, start=45, angle=90);
+		stroke(path2, anchor=CENTER);
+
+		path3 = arc(d=5, start=45, angle=90);
+		stroke(path3, anchor=CENTER);
 }
 
 module hammer() {
