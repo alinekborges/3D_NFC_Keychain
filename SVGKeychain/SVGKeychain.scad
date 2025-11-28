@@ -2,12 +2,17 @@ include <BOSL2/std.scad>;
 include <BOSL2/beziers.scad>;
 
 /* [Keychain] */
+// Width of the keychain
 Width = 30; // [20:1:50]
+// Height of the keychain
 Height = 30; // [20:1:50]
+// Thickness of the keychain
 Thickness = 4;  
+// SVG file for the design
 SVG_File = "default.svg";
-
+// Shape of the keychain
 Shape = "Square"; // [Circle, Square, Heart, Hexagon, Star, 12-side]
+// Rounding of the corners of the keychain
 Rounding = 5;
 
 /* [Ring Hole] */
@@ -26,12 +31,23 @@ Border_Stroke_Thickness = 1; // [0:0.1:4]
 Border_Thickness = 0.8; // [0:0.1:4]
 
 /* [SVG Design] */
-Design_Size = 22;
+Design_Size = 18;
 // Thickness of the design above the keychain
 Design_Thickness = 1; // [0:0.2:2]
+// Direction of the design size
 Target_Size_Direction = "WIDTH"; // [WIDTH, HEIGHT]
 // Make the lines of the design thicker (+) or thinner (-) on the keychain
 SVG_Thickness = 0; // [-0.5:0.05:0.5]
+
+/* [Bottom] */
+// Put a indicator on the bottom of the keychain
+NFC_Indicator_Bottom = true;
+// Custom SVG for the bottom of the keychain
+Bottom_SVG_File = "default.svg";
+// Bottom design size
+Bottom_Design_Size = 22;
+// Rotation of the bottom SVG
+Bottom_SVG_Rotation = 0; // [0:360]
 
 /* [NFC Sticker] */
 // Put a hole for the NFC tag inside the keychain
@@ -40,9 +56,6 @@ NFC_Tag = true; // [true, false]
 NFC_Tag_Diameter = 25;
 // Thickness of the NFC tag
 NFC_Thickness = 0.6;
-// Put a indicator on the bottom of the keychain
-NFC_Indicator_Bottom = true;
-
 
 /* [Colors] */
 Base_Color = "#FFA500"; // color
@@ -67,7 +80,14 @@ if (Has_Border) {
     border();
 }
 
-if (NFC_Indicator_Bottom) {
+if (Bottom_SVG_File != "default.svg") {
+	color(NFC_Indicator_Color)
+    down(0.001)
+    zrot(Bottom_SVG_Rotation)
+    linear_extrude(0.2)
+	xflip()
+    Design(Bottom_SVG_File, size=Bottom_Design_Size);
+} else if (NFC_Indicator_Bottom) {
 	down(0.002)
 	xflip()
 	color(NFC_Indicator_Color)
